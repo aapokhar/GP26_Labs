@@ -21,4 +21,4 @@ cd "${SLURM_SUBMIT_DIR}"
 module load cuda
 # The GPU nodes are ARM (Grace), so build here, on the node.
 make -B
-srun ./convolution "$@" 2>&1 | tee output.txt
+srun ./convolution.out "$@" 2>&1 | tee output.txt

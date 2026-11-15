@@ -1,1 +1,11 @@
 .DS_Store
+
+# Configurations
+.vale.ini
+
+# Generated configs
+.gdb_history
+
+# Object and executable files
+*.o
+*.out

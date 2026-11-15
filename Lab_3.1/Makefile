@@ -2,7 +2,7 @@
 NVCC        = nvcc
 NVCC_FLAGS  = -O3 -arch=sm_90
 LD_FLAGS    = -lcudart
-EXE	        = sgemm
+EXE	        = sgemm.out
 OBJ	        = main.o support.o
 
 default: $(EXE)

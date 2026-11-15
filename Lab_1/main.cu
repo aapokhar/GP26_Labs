@@ -39,7 +39,6 @@
 #include <cuda_runtime.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include <string.h>
 
 // includes, project
 //#include <cutil_inline.h>
@@ -90,6 +89,10 @@ main( int argc, char** argv)
     #if CUDART_VERSION >= 2000
         printf("  Number of multiprocessors:                     %d\n",
                deviceProp.multiProcessorCount);
+        printf("  Max blocks per multiprocessor:                 %d\n",
+               deviceProp.maxBlocksPerMultiProcessor);
+        printf("  Max threads per multiprocessor:                %d\n",
+               deviceProp.maxThreadsPerMultiProcessor);
     #endif
         printf("  Total amount of constant memory:               %zu bytes\n",
                deviceProp.totalConstMem);

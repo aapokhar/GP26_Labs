@@ -20,4 +20,4 @@ cd "${SLURM_SUBMIT_DIR}"
 module load cuda
 # The GPU nodes are ARM (Grace), so build here, on the node.
 make -B
-srun ./device-query
+srun ./device-query.out

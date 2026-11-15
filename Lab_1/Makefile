@@ -2,7 +2,7 @@
 NVCC        = nvcc
 NVCC_FLAGS  = -O3 -arch=sm_90
 LD_FLAGS    = -lcudart
-EXE	        = device-query
+EXE	        = device-query.out
 OBJ	        = main.o
 
 default: $(EXE)
