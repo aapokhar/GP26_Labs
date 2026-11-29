@@ -1,0 +1,17 @@
+1. In your kernel implementation, how many threads can be simultaneously scheduled
+for execution on a GH200 GPU? Show your work.
+
+The maximum number of threads per SM for a GH200 is 2048. So the number of
+simultaneously scheduled kernels cannot exceed this number. The resource
+usage of the kernel is as follows:
+
+Used 32 registers, used 1 barriers, 2048 bytes smem
+
+Based on the number of registers used, the max number of simultaneous threads
+is 65536 / 32 = 2048.
+
+However, based on the amount of shared memory used, the max number of
+simultaneous threads is 233472 / 2048 = 114.
+
+So, the actual number of threads that can simultaneously scheduled for
+our kernel is 114.
