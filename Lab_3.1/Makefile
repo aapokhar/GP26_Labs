@@ -14,7 +14,7 @@ support.o: support.cu support.h
 	$(NVCC) -c -o $@ support.cu $(NVCC_FLAGS)
 
 $(EXE): $(OBJ)
-	$(NVCC) $(OBJ) -o $(EXE) $(LD_FLAGS)
+	$(NVCC) $(OBJ) -o $(EXE) $(NVCC_FLAGS) $(LD_FLAGS)
 
 clean:
 	rm -rf *.o $(EXE)
