@@ -54,9 +54,9 @@ int main(int argc, char** argv) {
   startTime(&timer);
 
   float *A_d, *B_d, *C_d;
-  cudaMalloc((void**)&A_d, sizeof(float) * n);
-  cudaMalloc((void**)&B_d, sizeof(float) * n);
-  cudaMalloc((void**)&C_d, sizeof(float) * n);
+  cudaMalloc(&A_d, sizeof(float) * n);
+  cudaMalloc(&B_d, sizeof(float) * n);
+  cudaMalloc(&C_d, sizeof(float) * n);
 
   cudaDeviceSynchronize();
   stopTime(&timer);

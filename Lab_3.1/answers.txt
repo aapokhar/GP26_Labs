@@ -1,0 +1,23 @@
+1. How many times is each element of each input matrix loaded during the execution of
+the kernel?
+
+For the multiplication operation A × B defined between two matrices A and B
+having dimensions m × k and k × n respectively, each of their elements is
+loaded the following number of times:
+
+- Each element of A is loaded n times
+- Each element of B is loaded m times
+
+
+2. What is the memory-access to floating-point computation ratio in each thread?
+Consider multiplication and addition as separate operations, and ignore the global
+memory store at the end. Only count global memory loads towards your off-chip
+bandwidth.
+
+For the multiplication operation A × B defined between two matrices A and B
+having dimensions m × k and k × n respectively, the memory-access to floating-point
+computation ratio in each thread can be calculated as follows:
+
+- Data loaded: (2 input matrices) × (m × k + k × n values) × (4 Bytes) = 8k(m + n) Bytes
+- Operations: (m × n dot products) × (k adds + k muls each) = 2mnk OPs
+- Potential memory-access to floating-point computation ratio: 8k(m + n) / 2mnk OP/B = 4(m + n)/mn OP/B

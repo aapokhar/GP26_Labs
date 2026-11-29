@@ -24,6 +24,8 @@
               cuda_cudart
               cuda_gdb
               cuda_nvcc
+              cuda_profiler_api
+              cuda_sanitizer_api
             ]);
 
           shellHook = let
