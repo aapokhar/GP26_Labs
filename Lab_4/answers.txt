@@ -1,0 +1,44 @@
+1. What is the floating-point computation rate for the GPU kernel in this application?
+How does it scale with the size of the input image? To answer this question, try
+multiple sized inputs and calculate the rate for each using the timing measurements
+provided in the code. Make sure to justify your choice of input sizes.
+
+For the convolution operation M * N defined between the convolution kernel M
+and image B having dimensions k × k and m × n respectively, the floating-point
+computation rate in each thread can be calculated as follows:
+
+- Data loaded: (2 input matrices) × (k × k + m × n values) × (4 Bytes) = 8(k² + mn) Bytes
+- Operations: ((m - k + 1) × (n - k + 1) convolutions) × (k - 1 adds + k muls each) = (m - k + 1)(n - k + 1)(2k - 1) OPs
+- Potential memory-access to floating-point computation ratio: (m - k + 1)(n - k + 1)(2k - 1) / 8(k² + mn) OP/B
+
+As for the relationship between the fp computation rate and input image size,
+the computation rate seems to scale at a rate of about 1.75 - 2 times wrt image size.
+The following data points show that when the image size doubles (both width and height),
+the computation time increases by roughly 3.1 - 3.75 times. Note that these data
+points were collected on my local machine (GPU: GTX 1060 Mobile).
+
+Image Size      Exec Time (in sec)
+1024 × 1024     0.060542
+2048 × 2048     0.225660
+4090 × 4090     0.713264
+
+3072 × 3072     0.422913
+6144 × 6144     1.473120
+
+
+2. What percentage of time is spent as overhead for using the GPU? Consider as
+overhead: device memory allocation time and memory copy time to and from the device.
+Do not include problem setup time or result verification time in your calculations of
+overhead or total execution time. Try this with multiple input sizes and explain how
+the overhead scales with the size of your input?
+
+Upon performing the runs represented by the following data points, it becomes
+clear that the overhead of allocating device memory and copying to and from the
+device reduce significantly as the image size increases thus making the actual
+convolution kernel even more efficient. Note that these data points were also
+collected on my local machine (GPU: GTX 1060 Mobile).
+
+Overhead (in sec)       Kernel (in sec)     Percentage Overhead
+0.1738                  0.0708              71.05 %
+0.2838                  1.3359              17.52 %
+0.4160                  4.4192              8.60 %

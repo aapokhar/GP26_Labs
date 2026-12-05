@@ -1,9 +1,9 @@
+#include <stdio.h>
 
 #include "kernel.cu"
 #include "support.h"
-#include <stdio.h>
 
-int main(int argc, char *argv[]) {
+int main(int argc, char* argv[]) {
   Timer timer;
 
   // Initialize host variables ----------------------------------------------
@@ -12,11 +12,10 @@ int main(int argc, char *argv[]) {
   fflush(stdout);
   startTime(&timer);
 
-  Matrix M_h, N_h, P_h; // M: filter, N: input image, P: output image
+  Matrix M_h, N_h, P_h;  // M: filter, N: input image, P: output image
   Matrix N_d, P_d;
   unsigned imageHeight, imageWidth;
   cudaError_t cuda_ret;
-  dim3 dim_grid, dim_block;
 
   /* Read image dimensions */
   if (argc == 1) {
@@ -29,11 +28,12 @@ int main(int argc, char *argv[]) {
     imageHeight = atoi(argv[1]);
     imageWidth = atoi(argv[2]);
   } else {
-    printf("\n    Invalid input parameters!"
-           "\n    Usage: ./convolution          # Image is 600 x 1000"
-           "\n    Usage: ./convolution <m>      # Image is m x m"
-           "\n    Usage: ./convolution <m> <n>  # Image is m x n"
-           "\n");
+    printf(
+        "\n    Invalid input parameters!"
+        "\n    Usage: ./convolution          # Image is 600 x 1000"
+        "\n    Usage: ./convolution <m>      # Image is m x m"
+        "\n    Usage: ./convolution <m> <n>  # Image is m x n"
+        "\n");
     exit(0);
   }
 
@@ -74,7 +74,9 @@ int main(int argc, char *argv[]) {
   copyToDeviceMatrix(N_d, N_h);
 
   /* Copy mask to device constant memory */
-  // INSERT CODE HERE
+
+  cudaMemcpyToSymbol(M_c, M_h.elements,
+                     sizeof(float) * FILTER_SIZE * FILTER_SIZE);
 
   cudaDeviceSynchronize();
   stopTime(&timer);
@@ -85,11 +87,19 @@ int main(int argc, char *argv[]) {
   fflush(stdout);
   startTime(&timer);
 
-  // INSERT CODE HERE
+  dim3 dim_block(BLOCK_SIZE, BLOCK_SIZE);
+  dim3 dim_grid((imageWidth + TILE_SIZE - 1) / TILE_SIZE,
+                (imageHeight + TILE_SIZE - 1) / TILE_SIZE);
+
+  convolution<<<dim_grid, dim_block>>>(N_d, P_d);
+  cuda_ret = cudaGetLastError();
+  if (cuda_ret != cudaSuccess) {
+    fprintf(stderr, "\nCUDA Error: %s\n", cudaGetErrorString(cuda_ret));
+    exit(-1);
+  }
 
   cuda_ret = cudaDeviceSynchronize();
-  if (cuda_ret != cudaSuccess)
-    FATAL("Unable to launch/execute kernel");
+  if (cuda_ret != cudaSuccess) FATAL("Unable to launch/execute kernel");
 
   cudaDeviceSynchronize();
   stopTime(&timer);
